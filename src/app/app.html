@@ -1,0 +1,71 @@
+<div class="app-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <div class="main-content">
+
+    <app-header></app-header>
+
+    <main class="dashboard">
+
+      <div class="page-heading">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Manage and track your daily tasks.</p>
+        </div>
+
+        <button class="add-task-btn">+ Add New Task</button>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card total-card">
+          <div class="stat-icon">📋</div>
+          <p>Total Tasks</p>
+          <h2>{{ totalTasks }}</h2>
+        </div>
+
+        <div class="stat-card completed-card">
+          <div class="stat-icon">✓</div>
+          <p>Completed Tasks</p>
+          <h2>{{ completedTasks }}</h2>
+        </div>
+
+        <div class="stat-card pending-card">
+          <div class="stat-icon">◷</div>
+          <p>Pending Tasks</p>
+          <h2>{{ pendingTasks }}</h2>
+        </div>
+
+      </div>
+
+      <section class="tasks-section">
+
+        <div class="section-heading">
+          <div>
+            <h2>My Tasks</h2>
+            <p>Here are your current tasks.</p>
+          </div>
+        </div>
+
+        <div class="task-list">
+
+          @for (task of tasks; track task.id) {
+          <app-task-card [task]="task" (deleteTask)="deleteTask($event)">
+          </app-task-card>
+          } @empty {
+          <div class="empty-state">
+            <h3>No tasks available</h3>
+            <p>Your task list is currently empty.</p>
+          </div>
+          }
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</div>
